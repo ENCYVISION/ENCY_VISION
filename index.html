@@ -763,7 +763,7 @@
         { id: 'f6', title: 'Render / Fotografía 06', caption: 'Usa "Previsualizar fotos" para probar tus archivos', src: null }
       ],
       scenarios: [
-        { id: 'e1', title: 'Escenario 01 · Ambiente Principal', caption: 'Espacio panorámico 16:9 listo para tu entorno 3D o render de nivel.', src: null },
+        { id: 'e1', title: 'Escenario 01 · Entorno 3D', caption: 'Render de escenario, iluminación y atmósfera 3D.', videoUrl: 'https://www.youtube.com/embed/zHQplV6YO-k', tag: 'Escenario 3D', src: null },
         { id: 'e2', title: 'Escenario 02 · Iluminación & Atmósfera', caption: 'Ideal para arquitectura, paisajes digitales o escenarios de Unreal / Blender.', src: null },
         { id: 'e3', title: 'Escenario 03 · Concepto Espacial', caption: 'Duplica este bloque en el código para agregar más mundos.', src: null },
         { id: 'e4', title: 'Escenario 04 · Recorrido de Cámara', caption: 'También puedes reemplazar la tarjeta por un iframe de YouTube.', src: null }
@@ -865,6 +865,15 @@
     function renderEscenarios() {
       const container = document.getElementById('escenarioGrid');
       container.innerHTML = state.scenarios.map((item, idx) => {
+        if (item.videoUrl) {
+          return createVideoCardHTML({
+            id: item.id,
+            title: item.title,
+            desc: item.caption,
+            url: item.videoUrl,
+            tag: item.tag || 'Escenario 3D'
+          });
+        }
         if (item.src) {
           return `
             <article class="metallic-card overflow-hidden flex flex-col">
@@ -947,12 +956,12 @@
     const modalCategory = document.getElementById('modalCategory');
 
     function openCinemaModal(projectId) {
-      const proj = PROJECTS_3D.find(p => p.id === projectId);
+      const proj = [...PROJECTS_3D, ...state.scenarios].find(p => p.id === projectId);
       if (!proj) return;
       modalTitle.textContent = proj.title;
-      modalDesc.textContent = proj.desc;
-      modalCategory.textContent = proj.tag;
-      modalIframe.src = proj.url;
+      modalDesc.textContent = proj.desc || proj.caption || '';
+      modalCategory.textContent = proj.tag || 'Escenario 3D';
+      modalIframe.src = proj.url || proj.videoUrl;
       cinemaModal.classList.remove('hidden');
       cinemaModal.classList.add('flex');
       document.body.style.overflow = 'hidden';
