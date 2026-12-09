@@ -458,4 +458,754 @@
           <button type="button" data-nav="animacion" class="metallic-card text-left p-5 group">
             <div class="flex items-center justify-between mb-4">
               <i data-lucide="clapperboard" class="w-5 h-5 text-steel-200 group-hover:text-white transition-colors"></i>
-              <span class="text-[10px] font-display tracking-[0.2em] text-steel
+              <span class="text-[10px] font-display tracking-[0.2em] text-steel-300">7 REELS</span>
+            </div>
+            <h3 class="font-display text-sm font-bold text-white tracking-[0.18em] uppercase">ANIMACIÓN</h3>
+            <p class="mt-1.5 text-xs text-steel-300 leading-relaxed">Secuencias dinámicas, simulaciones de movimiento y VFX en acción.</p>
+          </button>
+
+          <button type="button" data-nav="escenario" class="metallic-card text-left p-5 group">
+            <div class="flex items-center justify-between mb-4">
+              <i data-lucide="mountain" class="w-5 h-5 text-steel-200 group-hover:text-white transition-colors"></i>
+              <span class="text-[10px] font-display tracking-[0.2em] text-steel-300">ENTORNOS</span>
+            </div>
+            <h3 class="font-display text-sm font-bold text-white tracking-[0.18em] uppercase">ESCENARIO</h3>
+            <p class="mt-1.5 text-xs text-steel-300 leading-relaxed">Vitrina para ambientes 2D, 3D, arquitectura y mundos.</p>
+          </button>
+        </div>
+
+        <!-- Selección destacada en Inicio -->
+        <div class="mt-14">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.26em] text-steel-300">Destacados</p>
+              <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-widest uppercase mt-1">Prácticas Recientes</h2>
+            </div>
+            <button
+              type="button"
+              data-nav="3d"
+              class="text-xs uppercase tracking-[0.18em] text-steel-200 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+              <span>Ver los 12 proyectos</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN: 3D ==================== -->
+    <section id="view-3d" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="border-b border-steel-200/15 pb-6 mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-steel-300">Sección 01</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase mt-1">3D · Física y Simulación</h2>
+          <p class="text-sm text-steel-300 mt-2 max-w-2xl">
+            Todos mis proyectos organizados por disciplina. Haz clic en ampliar para ver cualquier video en modo cine.
+          </p>
+        </div>
+        <div id="filterBar3D" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="todos" class="filter-pill active px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Todos (12)</button>
+          <button type="button" data-filter="rigidos" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Cuerpos Rígidos</button>
+          <button type="button" data-filter="fluidos" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Fluidos y Fuego</button>
+          <button type="button" data-filter="telas" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Telas y Soft Body</button>
+          <button type="button" data-filter="vfx" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Partículas y VFX</button>
+        </div>
+      </div>
+
+      <div id="grid3D" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN: FOTOS ==================== -->
+    <section id="view-fotos" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="border-b border-steel-200/15 pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-steel-300">Sección 02</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase mt-1">Fotos &amp; Renders</h2>
+          <p class="text-sm text-steel-300 mt-2 max-w-2xl">
+            Espacio para tus fotografías y renders fijos.
+          </p>
+        </div>
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 glass-hud hover:border-steel-200/50 text-xs uppercase tracking-[0.16em] text-steel-100 transition-colors self-start sm:self-auto">
+          <i data-lucide="image-plus" class="w-4 h-4 text-steel-200"></i>
+          <span>Previsualizar fotos</span>
+          <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden">
+        </label>
+      </div>
+
+      <div id="fotosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN: ANIMACIÓN ==================== -->
+    <section id="view-animacion" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="border-b border-steel-200/15 pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-steel-300">Sección 03</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase mt-1">Animación &amp; Dinámicas</h2>
+          <p class="text-sm text-steel-300 mt-2 max-w-2xl">
+            Selección de secuencias animadas, simulaciones de movimiento, destrucción y efectos visuales en formato amplio.
+          </p>
+        </div>
+        <span class="text-xs font-display tracking-[0.2em] text-steel-300 uppercase">7 Secuencias Activas</span>
+      </div>
+
+      <div id="animacionGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN: ESCENARIO ==================== -->
+    <section id="view-escenario" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="border-b border-steel-200/15 pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-steel-300">Sección 04</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase mt-1">Escenario &amp; Entornos 3D</h2>
+          <p class="text-sm text-steel-300 mt-2 max-w-2xl">
+            Apartado diseñado para escenarios, iluminación ambiental y recorridos 3D.
+          </p>
+        </div>
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 glass-hud hover:border-steel-200/50 text-xs uppercase tracking-[0.16em] text-steel-100 transition-colors self-start sm:self-auto">
+          <i data-lucide="upload" class="w-4 h-4 text-steel-200"></i>
+          <span>Previsualizar escenario</span>
+          <input id="sceneUploadInput" type="file" accept="image/*" multiple class="hidden">
+        </label>
+      </div>
+
+      <div id="escenarioGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN: CONÓCEME (SIEMPRE AL FINAL) ==================== -->
+    <section id="view-conoceme" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="border-b border-steel-200/15 pb-6 mb-8">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-steel-300">Sección 05</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase mt-1">Conóceme</h2>
+      </div>
+
+      <div class="metallic-card portrait-glow overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <!-- Retrato con iluminación azul acero -->
+          <div class="lg:col-span-5 relative bg-void min-h-[380px] sm:min-h-[460px] overflow-hidden border-b lg:border-b-0 lg:border-r border-steel-200/15">
+            <img
+              src="yo.jpg"
+              alt="Creador de ENCY VISION"
+              onerror="handleImgFallback(this, 'YO_FOTO_PORTAFOLIO_LUZ_AZUL.jpg')"
+              class="w-full h-full object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-obsidian/40 hidden lg:block"></div>
+
+            <!-- Etiqueta HUD inferior sobre el retrato -->
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+              <div class="glass-hud px-3 py-1.5 flex items-center gap-2.5">
+                <img
+                  src="lobo.png"
+                  alt="Isotipo ENCY VISION"
+                  onerror="handleImgFallback(this, 'lobo.jpg')"
+                  class="w-5 h-5 object-contain mix-blend-screen"
+                />
+                <span class="font-display text-[11px] font-bold tracking-[0.2em] text-white uppercase">ENCY VISION</span>
+              </div>
+              <span class="glass-hud px-2.5 py-1.5 text-[10px] uppercase tracking-[0.18em] text-steel-200">
+                3D &amp; VFX
+              </span>
+            </div>
+          </div>
+
+          <!-- Información y contacto -->
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-8">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.26em] text-steel-300">Detrás del proyecto</p>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white tracking-wider uppercase mt-2">
+                Nothing Like This · Visión Creativa
+              </h3>
+              <p class="mt-4 text-sm sm:text-base text-steel-200/90 leading-relaxed">
+                Soy creador digital enfocado en animación, simulación física y desarrollo de visuales 3D. En <span class="text-white font-medium">ENCY VISION</span> combino técnica y dirección visual para dar vida a dinámicas de fluidos, cuerpos rígidos, efectos visuales y escenarios inmersivos desde cero.
+              </p>
+
+              <!-- Especialidades -->
+              <div class="mt-6">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-steel-400 mb-3">Especialidades</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 glass-hud text-[11px] uppercase tracking-[0.14em] text-steel-100">Modelado 3D</span>
+                  <span class="px-3 py-1.5 glass-hud text-[11px] uppercase tracking-[0.14em] text-steel-100">Simulación Física</span>
+                  <span class="px-3 py-1.5 glass-hud text-[11px] uppercase tracking-[0.14em] text-steel-100">Animación &amp; VFX</span>
+                  <span class="px-3 py-1.5 glass-hud text-[11px] uppercase tracking-[0.14em] text-steel-100">Iluminación &amp; Escenarios</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones de acción y contacto -->
+            <div class="pt-6 border-t border-steel-200/10 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://wa.me/523316218577"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-5 py-2.5 bg-steel-100 hover:bg-white text-black text-xs font-semibold uppercase tracking-[0.18em] transition-colors inline-flex items-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Hablemos por WhatsApp</span>
+                </a>
+                <a
+                  href="tel:3316218577"
+                  class="px-4 py-2.5 glass-hud hover:border-steel-200/50 text-white text-xs font-medium uppercase tracking-[0.16em] transition-colors inline-flex items-center gap-2">
+                  <i data-lucide="phone" class="w-3.5 h-3.5 text-steel-200"></i>
+                  <span>33 1621 8577</span>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                data-nav="escenario"
+                class="text-xs uppercase tracking-[0.16em] text-steel-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                <span>Ver escenarios</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-void border-t border-steel-200/15 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-display text-sm font-bold tracking-[0.3em] text-white uppercase">ENCY VISION</p>
+        <p class="text-xs text-steel-400 mt-1">Nothing Like This · Portafolio de Física, 3D y Simulación</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+        <a href="tel:3316218577" class="inline-flex items-center gap-2 px-3.5 py-2 glass-hud text-steel-100 hover:text-white hover:border-steel-200/40 transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-steel-300"></i>
+          <span>33 1621 8577</span>
+        </a>
+        <a href="https://wa.me/523316218577" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-steel-900 hover:bg-steel-800 border border-steel-200/20 text-steel-100 hover:text-white transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-steel-200"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL MODO CINE -->
+  <div id="cinemaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="w-full max-w-4xl metallic-card overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-steel-200/15 bg-void/90">
+        <div>
+          <span id="modalCategory" class="text-[10px] uppercase tracking-[0.22em] text-steel-300">3D</span>
+          <h3 id="modalTitle" class="font-display text-sm sm:text-base font-bold text-white tracking-wider uppercase"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 text-steel-300 hover:text-white border border-steel-200/20 hover:border-steel-200/50 transition-colors" aria-label="Cerrar reproductor">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="ratio-16x9">
+        <iframe id="modalIframe" src="" title="Reproductor ampliado" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="px-5 py-3.5 bg-void/80 border-t border-steel-200/10 flex items-center justify-between gap-4">
+        <p id="modalDesc" class="text-xs sm:text-sm text-steel-200"></p>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-steel-400 shrink-0">ENCY VISION</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden glass-hud px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-white shadow-2xl">
+    Enlace copiado al portapapeles
+  </div>
+
+  <script>
+    function hidePreloader() {
+      const preloader = document.getElementById('preloader');
+      if (preloader && !preloader.classList.contains('loaded')) {
+        preloader.classList.add('loaded');
+        setTimeout(() => preloader.remove(), 600);
+      }
+    }
+    window.addEventListener('load', () => setTimeout(hidePreloader, 450));
+    setTimeout(hidePreloader, 1800);
+
+    const PROJECTS_3D = [
+      {
+        id: 'boliche',
+        title: 'Práctica Boliche',
+        desc: 'Simulación de físicas y colisiones rígidas.',
+        url: 'https://www.youtube.com/embed/cPioBVMcodg?si=Rdzi-EI5-8ojekdT',
+        category: 'rigidos',
+        tag: 'Cuerpos Rígidos',
+        featured: true,
+        isAnimation: false
+      },
+      {
+        id: 'auto-policia',
+        title: 'Develación de Auto (Policía)',
+        desc: 'Simulación aplicada a revelación de geometría.',
+        url: 'https://www.youtube.com/embed/R6ynx2B8yD4?si=BwxBH3xGNbAcw2tB',
+        category: 'vfx',
+        tag: 'VFX · Revelación',
+        featured: true,
+        isAnimation: true
+      },
+      {
+        id: 'fire-eevee',
+        title: 'Práctica Fuego (Fire Eevee)',
+        desc: 'Simulación de fluidos gaseosos y fuego.',
+        url: 'https://www.youtube.com/embed/D5fV401hYNM?si=547pGIOHnMlD_m84',
+        category: 'fluidos',
+        tag: 'Fluidos · Fuego',
+        featured: true,
+        isAnimation: true
+      },
+      {
+        id: 'constraints-puerta',
+        title: 'Constraints (Puerta)',
+        desc: 'Uso de restricciones y pivotes físicos.',
+        url: 'https://www.youtube.com/embed/GIzefC33DUY',
+        category: 'rigidos',
+        tag: 'Constraints',
+        featured: false,
+        isAnimation: false
+      },
+      {
+        id: 'domino',
+        title: 'Plano Inclinado (Domino)',
+        desc: 'Reacción en cadena usando cuerpos rígidos.',
+        url: 'https://www.youtube.com/embed/4s_FpxeDcbo',
+        category: 'rigidos',
+        tag: 'Cuerpos Rígidos',
+        featured: false,
+        isAnimation: false
+      },
+      {
+        id: 'caida-libre',
+        title: 'Caída Libre (Rampa)',
+        desc: 'Dinámicas básicas de gravedad y aceleración.',
+        url: 'https://www.youtube.com/embed/rwLaHYHF-_c',
+        category: 'rigidos',
+        tag: 'Dinámicas',
+        featured: false,
+        isAnimation: false
+      },
+      {
+        id: 'columpio',
+        title: 'Práctica Columpio',
+        desc: 'Simulación de péndulo y restricciones de movimiento.',
+        url: 'https://www.youtube.com/embed/ScnJvRUlplw',
+        category: 'rigidos',
+        tag: 'Péndulo · Pivotes',
+        featured: false,
+        isAnimation: false
+      },
+      {
+        id: 'cloth-bandera',
+        title: 'Práctica Tela Cloth Bandera',
+        desc: 'Físicas de tela interactuando con fuerzas de viento.',
+        url: 'https://www.youtube.com/embed/PFg8lCS41Rk?si=gIFm19Pcax75p0O8',
+        category: 'telas',
+        tag: 'Cloth · Viento',
+        featured: true,
+        isAnimation: true
+      },
+      {
+        id: 'lata-fluidos',
+        title: 'Lata con Fluidos',
+        desc: 'Simulación de fluidos líquidos con colisionadores.',
+        url: 'https://www.youtube.com/embed/ut7rW1Dr-PA?si=71p52EAK32oOcJ_W',
+        category: 'fluidos',
+        tag: 'Fluidos Líquidos',
+        featured: true,
+        isAnimation: true
+      },
+      {
+        id: 'particulas',
+        title: 'Partículas (Turbulencia)',
+        desc: 'Sistemas de partículas afectados por campos de fuerza.',
+        url: 'https://www.youtube.com/embed/EmnKjAkdw88?si=B4pdOH1bHoxAj9-A',
+        category: 'vfx',
+        tag: 'Partículas · VFX',
+        featured: false,
+        isAnimation: true
+      },
+      {
+        id: 'demolicion',
+        title: 'Bola de Demolición',
+        desc: 'Fractura de objetos y destrucción de estructuras rígidas.',
+        url: 'https://www.youtube.com/embed/9Qvd8F-cdyY?si=Z9tjwILVGH4JPPmc',
+        category: 'rigidos',
+        tag: 'Fractura · Destrucción',
+        featured: true,
+        isAnimation: true
+      },
+      {
+        id: 'soft-body-flan',
+        title: 'Práctica Soft Body (Flan)',
+        desc: 'Simulación de cuerpos blandos y deformación física.',
+        url: 'https://www.youtube.com/embed/2Tw3Y4iP-Pg?si=boON2UuxZEx4y14U',
+        category: 'telas',
+        tag: 'Soft Body',
+        featured: false,
+        isAnimation: true
+      }
+    ];
+
+    const state = {
+      activeSection: 'inicio',
+      activeFilter3D: 'todos',
+      photos: [
+        { id: 'f1', title: 'Render / Fotografía 01', caption: 'Espacio listo para tu imagen (4:3 o 16:9)', src: null },
+        { id: 'f2', title: 'Render / Fotografía 02', caption: 'Iluminación, shaders o composición', src: null },
+        { id: 'f3', title: 'Render / Fotografía 03', caption: 'Estudio de materiales y reflejos', src: null },
+        { id: 'f4', title: 'Render / Fotografía 04', caption: 'Captura de detalle o producto 3D', src: null },
+        { id: 'f5', title: 'Render / Fotografía 05', caption: 'Fotografía o postproducción', src: null },
+        { id: 'f6', title: 'Render / Fotografía 06', caption: 'Usa "Previsualizar fotos" para probar tus archivos', src: null }
+      ],
+      scenarios: [
+        { id: 'e1', title: 'Escenario 01 · Entorno 3D', caption: 'Render de escenario, iluminación y atmósfera 3D.', videoUrl: 'https://www.youtube.com/embed/zHQplV6YO-k', tag: 'Escenario 3D', src: null },
+        { id: 'e2', title: 'Escenario 02 · Iluminación & Atmósfera', caption: 'Ideal para arquitectura, paisajes digitales o escenarios de Unreal / Blender.', src: null },
+        { id: 'e3', title: 'Escenario 03 · Concepto Espacial', caption: 'Duplica este bloque en el código para agregar más mundos.', src: null },
+        { id: 'e4', title: 'Escenario 04 · Recorrido de Cámara', caption: 'También puedes reemplazar la tarjeta por un iframe de YouTube.', src: null }
+      ]
+    };
+
+    function createVideoCardHTML(project) {
+      return `
+        <article class="metallic-card flex flex-col overflow-hidden">
+          <div class="ratio-16x9 border-b border-steel-200/10">
+            <iframe
+              src="${project.url}"
+              title="${project.title}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-steel-300 bg-steel-900/90 border border-steel-200/15 px-2 py-0.5">
+                  ${project.tag}
+                </span>
+                <button
+                  type="button"
+                  data-open-modal="${project.id}"
+                  class="text-[10px] uppercase tracking-[0.16em] text-steel-300 hover:text-white inline-flex items-center gap-1 transition-colors"
+                  title="Ver en modo cine">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  <span>Ampliar</span>
+                </button>
+              </div>
+              <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">${project.title}</h3>
+              <p class="mt-1.5 text-xs text-steel-300 leading-relaxed">${project.desc}</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeatured() {
+      const container = document.getElementById('featuredGrid');
+      const featured = PROJECTS_3D.filter(p => p.featured);
+      container.innerHTML = featured.map(createVideoCardHTML).join('');
+    }
+
+    function render3D() {
+      const container = document.getElementById('grid3D');
+      const items = state.activeFilter3D === 'todos'
+        ? PROJECTS_3D
+        : PROJECTS_3D.filter(p => p.category === state.activeFilter3D);
+      container.innerHTML = items.map(createVideoCardHTML).join('');
+    }
+
+    function renderAnimacion() {
+      const container = document.getElementById('animacionGrid');
+      const items = PROJECTS_3D.filter(p => p.isAnimation);
+      container.innerHTML = items.map(createVideoCardHTML).join('');
+    }
+
+    function renderFotos() {
+      const container = document.getElementById('fotosGrid');
+      container.innerHTML = state.photos.map((item, idx) => {
+        if (item.src) {
+          return `
+            <article class="metallic-card overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-void overflow-hidden border-b border-steel-200/10">
+                <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-xs font-bold text-white tracking-wider uppercase">${item.title}</h3>
+                  <p class="text-[11px] text-steel-300 mt-0.5">${item.caption}</p>
+                </div>
+                <span class="text-[10px] font-display text-steel-400">0${idx + 1}</span>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article class="metallic-card overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] bg-gradient-to-br from-steel-900/90 via-obsidian to-void border-b border-steel-200/10 flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-11 h-11 rounded-full border border-steel-200/20 bg-void/60 flex items-center justify-center mb-3">
+                <i data-lucide="image" class="w-5 h-5 text-steel-300"></i>
+              </div>
+              <span class="text-[10px] font-display uppercase tracking-[0.22em] text-steel-300">Espacio 0${idx + 1}</span>
+              <span class="text-[11px] text-steel-400 mt-1">Listo para tu archivo en GitHub</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display text-xs font-bold text-white tracking-wider uppercase">${item.title}</h3>
+              <p class="text-[11px] text-steel-300 mt-1">${item.caption}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderEscenarios() {
+      const container = document.getElementById('escenarioGrid');
+      container.innerHTML = state.scenarios.map((item, idx) => {
+        if (item.videoUrl) {
+          return createVideoCardHTML({
+            id: item.id,
+            title: item.title,
+            desc: item.caption,
+            url: item.videoUrl,
+            tag: item.tag || 'Escenario 3D'
+          });
+        }
+        if (item.src) {
+          return `
+            <article class="metallic-card overflow-hidden flex flex-col">
+              <div class="aspect-video bg-void overflow-hidden border-b border-steel-200/10">
+                <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="p-5 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">${item.title}</h3>
+                  <p class="text-xs text-steel-300 mt-1">${item.caption}</p>
+                </div>
+                <span class="text-[10px] font-display text-steel-400 tracking-widest">ENV 0${idx + 1}</span>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article class="metallic-card overflow-hidden flex flex-col">
+            <div class="aspect-video bg-gradient-to-br from-steel-900/80 via-obsidian to-void border-b border-steel-200/10 flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-12 h-12 rounded-full border border-steel-200/20 bg-void/60 flex items-center justify-center mb-3">
+                <i data-lucide="mountain" class="w-5 h-5 text-steel-300"></i>
+              </div>
+              <span class="text-[10px] font-display uppercase tracking-[0.24em] text-steel-300">Escenario 0${idx + 1} · 16:9</span>
+              <span class="text-xs text-steel-400 mt-1 max-w-xs">Agrega tu render de entorno o video de recorrido aquí</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">${item.title}</h3>
+              <p class="text-xs text-steel-300 mt-1">${item.caption}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    const VALID_SECTIONS = ['inicio', '3d', 'fotos', 'animacion', 'escenario', 'conoceme'];
+
+    function setSection(sectionName, updateHash = true) {
+      if (!VALID_SECTIONS.includes(sectionName)) sectionName = 'inicio';
+      state.activeSection = sectionName;
+
+      VALID_SECTIONS.forEach(sec => {
+        const panel = document.getElementById(`view-${sec}`);
+        if (panel) {
+          panel.classList.toggle('hidden', sec !== sectionName);
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === sectionName);
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === sectionName;
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-steel-900/80', isActive);
+        btn.classList.toggle('text-steel-300', !isActive);
+      });
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (updateHash) {
+        try {
+          history.replaceState(null, '', `#${sectionName}`);
+        } catch (e) {}
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    const cinemaModal = document.getElementById('cinemaModal');
+    const modalIframe = document.getElementById('modalIframe');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalCategory = document.getElementById('modalCategory');
+
+    function openCinemaModal(projectId) {
+      const proj = [...PROJECTS_3D, ...state.scenarios].find(p => p.id === projectId);
+      if (!proj) return;
+      modalTitle.textContent = proj.title;
+      modalDesc.textContent = proj.desc || proj.caption || '';
+      modalCategory.textContent = proj.tag || 'Escenario 3D';
+      modalIframe.src = proj.url || proj.videoUrl;
+      cinemaModal.classList.remove('hidden');
+      cinemaModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCinemaModal() {
+      cinemaModal.classList.add('hidden');
+      cinemaModal.classList.remove('flex');
+      modalIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function copyPortfolioLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('Enlace del portafolio copiado'))
+          .catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Enlace del portafolio copiado');
+      } catch (e) {
+        showToast('Copia la URL desde la barra del navegador');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function handleLocalImagePreview(inputEl, targetArray, renderFn, labelPrefix) {
+      inputEl.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        files.forEach((file, i) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const cleanName = file.name.replace(/\.[^/.]+$/, '');
+            const emptySlot = targetArray.findIndex(item => !item.src);
+            const newItem = {
+              id: `local-${Date.now()}-${i}`,
+              title: cleanName,
+              caption: `${labelPrefix} · Vista previa local`,
+              src: ev.target.result
+            };
+            if (emptySlot !== -1) {
+              targetArray[emptySlot] = newItem;
+            } else {
+              targetArray.unshift(newItem);
+            }
+            renderFn();
+            if (window.lucide) lucide.createIcons();
+          };
+          reader.readAsDataURL(file);
+        });
+        showToast(`${files.length} imagen(es) cargadas en vista previa`);
+        inputEl.value = '';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeatured();
+      render3D();
+      renderAnimacion();
+      renderFotos();
+      renderEscenarios();
+
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          setSection(navBtn.dataset.nav);
+          return;
+        }
+
+        const modalBtn = e.target.closest('[data-open-modal]');
+        if (modalBtn) {
+          openCinemaModal(modalBtn.dataset.openModal);
+          return;
+        }
+      });
+
+      document.getElementById('filterBar3D').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-filter]');
+        if (!pill) return;
+        state.activeFilter3D = pill.dataset.filter;
+        document.querySelectorAll('#filterBar3D .filter-pill').forEach(btn => {
+          btn.classList.toggle('active', btn === pill);
+        });
+        render3D();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.getElementById('shareBtn').addEventListener('click', copyPortfolioLink);
+      document.getElementById('closeModalBtn').addEventListener('click', closeCinemaModal);
+      cinemaModal.addEventListener('click', (e) => {
+        if (e.target === cinemaModal) closeCinemaModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !cinemaModal.classList.contains('hidden')) {
+          closeCinemaModal();
+        }
+      });
+
+      handleLocalImagePreview(
+        document.getElementById('photoUploadInput'),
+        state.photos,
+        renderFotos,
+        'Fotografía / Render'
+      );
+      handleLocalImagePreview(
+        document.getElementById('sceneUploadInput'),
+        state.scenarios,
+        renderEscenarios,
+        'Escenario 3D'
+      );
+
+      const initialHash = (window.location.hash || '').replace('#', '').toLowerCase();
+      setSection(VALID_SECTIONS.includes(initialHash) ? initialHash : 'inicio', false);
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
