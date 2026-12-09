@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="only dark">
-<meta name="darkreader-lock">
+  <meta name="darkreader-lock">
   <title>ENCY VISION | Portafolio 3D, Animación y Simulación</title>
   <meta name="description" content="Portafolio de Física, 3D, Animación, Fotografía y Escenarios by ENCY VISION — Nothing Like This.">
   <meta property="og:title" content="ENCY VISION | Portafolio 3D y Simulación">
@@ -62,7 +62,7 @@
 
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: only dark;
     }
 
     body {
@@ -70,6 +70,45 @@
       color: #e4ecf4;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
+    }
+
+    /* Pantalla de carga */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-bar-track {
+      width: 160px;
+      height: 2px;
+      background: rgba(184, 205, 224, 0.16);
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #dce7f2, transparent);
+      animation: loaderSlide 1s ease-in-out infinite;
+    }
+
+    @keyframes loaderSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
     }
 
     .font-masthead {
@@ -194,6 +233,22 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-steel-300 selection:text-black">
 
+  <!-- PANTALLA DE CARGA (PRELOADER) -->
+  <div id="preloader" aria-label="Cargando portafolio">
+    <img
+      src="logo.png"
+      alt="ENCY VISION"
+      onerror="handleImgFallback(this, 'logo.jpg', 'preloaderFallback')"
+      class="h-16 sm:h-20 w-auto max-w-[280px] object-contain mix-blend-screen select-none animate-pulse"
+    />
+    <span id="preloaderFallback" class="hidden font-masthead text-lg font-bold text-white uppercase tracking-widest">
+      ENCY VISION
+    </span>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
   <!-- TOP MASTHEAD CON LOGO REAL -->
   <header class="bg-void border-b border-steel-200/15 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -207,12 +262,12 @@
           data-nav="inicio"
           class="mx-auto flex items-center justify-center focus:outline-none hover:opacity-90 transition-opacity"
           aria-label="Ir a Inicio ENCY VISION">
-          <!-- Logo oficial completo (acepta logo.png o logo.jpg, sin fondo visible) -->
+          <!-- Logo oficial completo -->
           <img
             src="logo.png"
             alt="ENCY VISION"
             onerror="handleImgFallback(this, 'logo.jpg', 'headerLogoFallback')"
-            class="h-11 sm:h-14 w-auto max-w-[240px] object-contain mix-blend-screen select-none"
+            class="h-14 sm:h-16 w-auto max-w-[300px] object-contain mix-blend-screen select-none"
           />
           <span id="headerLogoFallback" class="hidden font-masthead text-sm sm:text-lg md:text-xl font-bold text-white uppercase tracking-widest">
             ENCY VISION
@@ -270,7 +325,6 @@
     <section id="view-inicio" class="view-panel">
       <div class="relative w-full hero-frame border-b border-steel-200/15 overflow-hidden">
         <div class="relative min-h-[430px] sm:min-h-[520px] lg:min-h-[580px] flex items-end">
-          <!-- Fondo metálico (acepta hero.jpg o hero.png) -->
           <img
             src="hero.jpg"
             alt="Superficie metálica oscura 3D — ENCY VISION"
@@ -563,6 +617,17 @@
   </div>
 
   <script>
+    // Ocultar pantalla de carga suavemente
+    function hidePreloader() {
+      const preloader = document.getElementById('preloader');
+      if (preloader && !preloader.classList.contains('loaded')) {
+        preloader.classList.add('loaded');
+        setTimeout(() => preloader.remove(), 600);
+      }
+    }
+    window.addEventListener('load', () => setTimeout(hidePreloader, 450));
+    setTimeout(hidePreloader, 1800);
+
     const PROJECTS_3D = [
       {
         id: 'boliche',
