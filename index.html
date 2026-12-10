@@ -440,7 +440,7 @@
           <button type="button" data-nav="3d" class="metallic-card text-left p-5 group">
             <div class="flex items-center justify-between mb-4">
               <i data-lucide="box" class="w-5 h-5 text-steel-200 group-hover:text-white transition-colors"></i>
-              <span class="text-[10px] font-display tracking-[0.2em] text-steel-300">12 VIDEOS</span>
+              <span class="text-[10px] font-display tracking-[0.2em] text-steel-300">10 VIDEOS</span>
             </div>
             <h3 class="font-display text-sm font-bold text-white tracking-[0.18em] uppercase">3D</h3>
             <p class="mt-1.5 text-xs text-steel-300 leading-relaxed">Modelos 3D creados desde 0.</p>
@@ -458,10 +458,10 @@
           <button type="button" data-nav="animacion" class="metallic-card text-left p-5 group">
             <div class="flex items-center justify-between mb-4">
               <i data-lucide="clapperboard" class="w-5 h-5 text-steel-200 group-hover:text-white transition-colors"></i>
-              <span class="text-[10px] font-display tracking-[0.2em] text-steel-300">7 REELS</span>
+              <span class="text-[10px] font-display tracking-[0.2em] text-steel-300">8 REELS</span>
             </div>
             <h3 class="font-display text-sm font-bold text-white tracking-[0.18em] uppercase">ANIMACIÓN</h3>
-            <p class="mt-1.5 text-xs text-steel-300 leading-relaxed">Secuencias dinámicas, simulaciones de movimiento y VFX en acción.</p>
+            <p class="mt-1.5 text-xs text-steel-300 leading-relaxed">Cortometrajes, secuencias dinámicas y VFX en acción.</p>
           </button>
 
           <button type="button" data-nav="escenario" class="metallic-card text-left p-5 group">
@@ -479,13 +479,13 @@
           <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               <p class="text-[11px] uppercase tracking-[0.26em] text-steel-300">Destacados</p>
-              <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-widest uppercase mt-1">Prácticas Recientes</h2>
+              <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-widest uppercase mt-1">Proyectos Recientes</h2>
             </div>
             <button
               type="button"
               data-nav="3d"
               class="text-xs uppercase tracking-[0.18em] text-steel-200 hover:text-white inline-flex items-center gap-1.5 transition-colors">
-              <span>Ver los 12 proyectos</span>
+              <span>Ver los 10 proyectos 3D</span>
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
@@ -505,7 +505,7 @@
           </p>
         </div>
         <div id="filterBar3D" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="todos" class="filter-pill active px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Todos (12)</button>
+          <button type="button" data-filter="todos" class="filter-pill active px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Todos (10)</button>
           <button type="button" data-filter="rigidos" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Cuerpos Rígidos</button>
           <button type="button" data-filter="fluidos" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Fluidos y Fuego</button>
           <button type="button" data-filter="telas" class="filter-pill px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em]">Telas y Soft Body</button>
@@ -543,10 +543,10 @@
           <p class="text-[11px] uppercase tracking-[0.28em] text-steel-300">Sección 03</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-widest uppercase mt-1">Animación &amp; Dinámicas</h2>
           <p class="text-sm text-steel-300 mt-2 max-w-2xl">
-            Selección de secuencias animadas, simulaciones de movimiento, destrucción y efectos visuales en formato amplio.
+            Cortometrajes completos, secuencias animadas, simulaciones de movimiento y efectos visuales en formato amplio.
           </p>
         </div>
-        <span class="text-xs font-display tracking-[0.2em] text-steel-300 uppercase">7 Secuencias Activas</span>
+        <span class="text-xs font-display tracking-[0.2em] text-steel-300 uppercase">8 Secuencias Activas</span>
       </div>
 
       <div id="animacionGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
@@ -760,14 +760,15 @@
 
     const PROJECTS_3D = [
       {
-        id: 'boliche',
-        title: 'Práctica Boliche',
-        desc: 'Simulación de físicas y colisiones rígidas.',
-        url: 'https://www.youtube.com/embed/cPioBVMcodg?si=Rdzi-EI5-8ojekdT',
-        category: 'rigidos',
-        tag: 'Cuerpos Rígidos',
+        id: 'the-church',
+        title: 'THE CHURCH · Cortometraje de Terror',
+        desc: 'Cortometraje completo de terror animado en 3D ambientado en el escenario de la iglesia.',
+        url: 'https://www.youtube.com/embed/MquBpa2fMZc',
+        category: 'animacion',
+        tag: 'Cortometraje · Terror',
         featured: true,
-        isAnimation: false
+        isAnimation: true,
+        onlyAnimation: true
       },
       {
         id: 'auto-policia',
@@ -788,16 +789,6 @@
         tag: 'Fluidos · Fuego',
         featured: true,
         isAnimation: true
-      },
-      {
-        id: 'constraints-puerta',
-        title: 'Constraints (Puerta)',
-        desc: 'Uso de restricciones y pivotes físicos.',
-        url: 'https://www.youtube.com/embed/GIzefC33DUY',
-        category: 'rigidos',
-        tag: 'Constraints',
-        featured: false,
-        isAnimation: false
       },
       {
         id: 'domino',
@@ -886,7 +877,14 @@
       activeFilter3D: 'todos',
       photos: FOTOS_GALERIA.map(item => ({ ...item })),
       scenarios: [
-        { id: 'e1', title: 'Escenario 01 · Entorno 3D', caption: 'Render de escenario, iluminación y atmósfera 3D.', videoUrl: 'https://www.youtube.com/embed/zHQplV6YO-k', tag: 'Escenario 3D', src: null },
+        {
+          id: 'e1',
+          title: 'Escenario 01 · The Church (Iglesia 3D)',
+          caption: 'Escenario de la iglesia creado para el cortometraje de terror "THE CHURCH".',
+          videoUrl: 'https://www.youtube.com/embed/zHQplV6YO-k',
+          tag: 'Escenario 3D',
+          src: null
+        },
         { id: 'e2', title: 'Escenario 02 · Iluminación & Atmósfera', caption: 'Ideal para arquitectura, paisajes digitales o escenarios de Unreal / Blender.', src: null },
         { id: 'e3', title: 'Escenario 03 · Concepto Espacial', caption: 'Duplica este bloque en el código para agregar más mundos.', src: null },
         { id: 'e4', title: 'Escenario 04 · Recorrido de Cámara', caption: 'También puedes reemplazar la tarjeta por un iframe de YouTube.', src: null }
@@ -949,9 +947,10 @@
 
     function render3D() {
       const container = document.getElementById('grid3D');
+      const base3D = PROJECTS_3D.filter(p => !p.onlyAnimation);
       const items = state.activeFilter3D === 'todos'
-        ? PROJECTS_3D
-        : PROJECTS_3D.filter(p => p.category === state.activeFilter3D);
+        ? base3D
+        : base3D.filter(p => p.category === state.activeFilter3D);
       container.innerHTML = items.map(createVideoCardHTML).join('');
     }
 
