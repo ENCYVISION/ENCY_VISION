@@ -331,12 +331,15 @@
     <section id="view-inicio" class="view-panel">
       <div class="relative w-full hero-frame border-b border-steel-200/15 overflow-hidden">
         <div class="relative min-h-[430px] sm:min-h-[520px] lg:min-h-[580px] flex items-end">
-          <img
-            src="hero.jpg"
-            alt="Superficie metálica oscura 3D — ENCY VISION"
-            onerror="handleImgFallback(this, 'hero.jpg')"
-            class="absolute inset-0 w-full h-full object-cover object-center opacity-90"
-          />
+     <div class="absolute inset-0 flex items-center justify-center bg-void pointer-events-none">
+            <img
+              src="hero.jpg"
+              alt="Superficie metálica oscura 3D — ENCY VISION"
+              onerror="handleImgFallback(this, 'hero.jpg')"
+              class="w-full h-full max-w-5xl object-cover md:object-contain object-center opacity-90"
+              style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);"
+            />
+          </div>
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-void/50"></div>
           <div class="absolute inset-0 bg-gradient-to-r from-void/80 via-transparent to-void/50"></div>
 
