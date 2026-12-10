@@ -331,16 +331,12 @@
     <section id="view-inicio" class="view-panel">
       <div class="relative w-full hero-frame border-b border-steel-200/15 overflow-hidden">
         <div class="relative min-h-[430px] sm:min-h-[520px] lg:min-h-[580px] flex items-end">
-     <div class="absolute inset-0 flex items-center justify-center bg-void pointer-events-none">
-            <img
+          <img
             src="hero.jpg"
             alt="Superficie metálica oscura 3D — ENCY VISION"
             onerror="handleImgFallback(this, 'hero.jpg')"
             class="absolute inset-0 w-full h-full object-cover object-center opacity-90"
           />
-              style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);"
-            />
-          </div>
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-void/50"></div>
           <div class="absolute inset-0 bg-gradient-to-r from-void/80 via-transparent to-void/50"></div>
 
@@ -620,7 +616,7 @@
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white tracking-wider uppercase mt-2">
                 Nothing Like This · Visión Creativa
               </h3>
-            <p class="mt-4 text-sm sm:text-base text-steel-200/90 leading-relaxed">
+              <p class="mt-4 text-sm sm:text-base text-steel-200/90 leading-relaxed">
                 Me gusta mucho el apartado de animación en general, sobre todo crear escenarios y trabajar con VFX; espero algún día convertirme en un gran creador de efectos visuales.
               </p>
               <p class="mt-3 text-sm sm:text-base text-steel-300 leading-relaxed">
@@ -739,6 +735,20 @@
     }
     window.addEventListener('load', () => setTimeout(hidePreloader, 450));
     setTimeout(hidePreloader, 1800);
+
+    // ==================== APARTADO DE FOTOS (NOMENCLATURA SIMPLE) ====================
+    // 1. Sube tus imágenes a la carpeta "fotos/" en GitHub como: foto1.jpg, foto2.jpg, foto3.jpg...
+    //    (también detecta .png automáticamente si subes foto1.png, foto2.png, etc.)
+    // 2. Para agregar más fotos, solo duplica una línea y cambia el número (foto7, foto8...).
+    // 3. Si usas un enlace externo (Cloudinary, ImgBB, etc.), pégalo directo en "src".
+    const FOTOS_GALERIA = [
+      { id: 'foto1', title: 'Foto 01', caption: 'Render / Fotografía', src: 'fotos/foto1.jpg' },
+      { id: 'foto2', title: 'Foto 02', caption: 'Render / Fotografía', src: 'fotos/foto2.jpg' },
+      { id: 'foto3', title: 'Foto 03', caption: 'Render / Fotografía', src: 'fotos/foto3.jpg' },
+      { id: 'foto4', title: 'Foto 04', caption: 'Render / Fotografía', src: 'fotos/foto4.jpg' },
+      { id: 'foto5', title: 'Foto 05', caption: 'Render / Fotografía', src: 'fotos/foto5.jpg' },
+      { id: 'foto6', title: 'Foto 06', caption: 'Render / Fotografía', src: 'fotos/foto6.jpg' }
+    ];
 
     const PROJECTS_3D = [
       {
@@ -866,14 +876,7 @@
     const state = {
       activeSection: 'inicio',
       activeFilter3D: 'todos',
-      photos: [
-        { id: 'f1', title: 'Render / Fotografía 01', caption: 'Espacio listo para tu imagen (4:3 o 16:9)', src: null },
-        { id: 'f2', title: 'Render / Fotografía 02', caption: 'Iluminación, shaders o composición', src: null },
-        { id: 'f3', title: 'Render / Fotografía 03', caption: 'Estudio de materiales y reflejos', src: null },
-        { id: 'f4', title: 'Render / Fotografía 04', caption: 'Captura de detalle o producto 3D', src: null },
-        { id: 'f5', title: 'Render / Fotografía 05', caption: 'Fotografía o postproducción', src: null },
-        { id: 'f6', title: 'Render / Fotografía 06', caption: 'Usa "Previsualizar fotos" para probar tus archivos', src: null }
-      ],
+      photos: FOTOS_GALERIA.map(item => ({ ...item })),
       scenarios: [
         { id: 'e1', title: 'Escenario 01 · Entorno 3D', caption: 'Render de escenario, iluminación y atmósfera 3D.', videoUrl: 'https://www.youtube.com/embed/zHQplV6YO-k', tag: 'Escenario 3D', src: null },
         { id: 'e2', title: 'Escenario 02 · Iluminación & Atmósfera', caption: 'Ideal para arquitectura, paisajes digitales o escenarios de Unreal / Blender.', src: null },
@@ -881,6 +884,19 @@
         { id: 'e4', title: 'Escenario 04 · Recorrido de Cámara', caption: 'También puedes reemplazar la tarjeta por un iframe de YouTube.', src: null }
       ]
     };
+
+    function handlePhotoError(img, photoId, altSrc, placeholderId) {
+      if (!img.dataset.tried && altSrc) {
+        img.dataset.tried = '1';
+        img.src = altSrc;
+      } else {
+        img.classList.add('hidden');
+        const placeholder = document.getElementById(placeholderId);
+        if (placeholder) placeholder.classList.remove('hidden');
+        const item = state.photos.find(p => p.id === photoId);
+        if (item) item.missing = true;
+      }
+    }
 
     function createVideoCardHTML(project) {
       return `
@@ -940,34 +956,41 @@
     function renderFotos() {
       const container = document.getElementById('fotosGrid');
       container.innerHTML = state.photos.map((item, idx) => {
-        if (item.src) {
-          return `
-            <article class="metallic-card overflow-hidden flex flex-col">
-              <div class="aspect-[4/3] bg-void overflow-hidden border-b border-steel-200/10">
-                <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-              </div>
-              <div class="p-4 flex items-center justify-between gap-2">
-                <div>
-                  <h3 class="font-display text-xs font-bold text-white tracking-wider uppercase">${item.title}</h3>
-                  <p class="text-[11px] text-steel-300 mt-0.5">${item.caption}</p>
-                </div>
-                <span class="text-[10px] font-display text-steel-400">0${idx + 1}</span>
-              </div>
-            </article>
-          `;
-        }
+        const num = String(idx + 1).padStart(2, '0');
+        const placeholderId = `photo-placeholder-${item.id}`;
+        const altSrc = item.src && !item.src.startsWith('data:')
+          ? (item.src.endsWith('.jpg') ? item.src.replace(/\.jpg$/, '.png')
+            : item.src.endsWith('.png') ? item.src.replace(/\.png$/, '.jpg') : '')
+          : '';
+
         return `
           <article class="metallic-card overflow-hidden flex flex-col">
-            <div class="aspect-[4/3] bg-gradient-to-br from-steel-900/90 via-obsidian to-void border-b border-steel-200/10 flex flex-col items-center justify-center p-6 text-center">
-              <div class="w-11 h-11 rounded-full border border-steel-200/20 bg-void/60 flex items-center justify-center mb-3">
-                <i data-lucide="image" class="w-5 h-5 text-steel-300"></i>
+            <div class="aspect-[4/3] bg-void overflow-hidden border-b border-steel-200/10 relative">
+              ${item.src ? `
+                <img
+                  src="${item.src}"
+                  alt="${item.title}"
+                  loading="lazy"
+                  onerror="handlePhotoError(this, '${item.id}', '${altSrc}', '${placeholderId}')"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                >
+              ` : ''}
+              <div
+                id="${placeholderId}"
+                class="${item.src ? 'hidden ' : ''}absolute inset-0 bg-gradient-to-br from-steel-900/90 via-obsidian to-void flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-11 h-11 rounded-full border border-steel-200/20 bg-void/60 flex items-center justify-center mb-3">
+                  <i data-lucide="image" class="w-5 h-5 text-steel-300"></i>
+                </div>
+                <span class="text-[10px] font-display uppercase tracking-[0.22em] text-steel-300">Espacio ${num}</span>
+                <span class="text-[11px] text-steel-400 mt-1">Sube <code class="text-steel-200">${item.src || `fotos/foto${idx + 1}.jpg`}</code></span>
               </div>
-              <span class="text-[10px] font-display uppercase tracking-[0.22em] text-steel-300">Espacio 0${idx + 1}</span>
-              <span class="text-[11px] text-steel-400 mt-1">Listo para tu archivo en GitHub</span>
             </div>
-            <div class="p-4">
-              <h3 class="font-display text-xs font-bold text-white tracking-wider uppercase">${item.title}</h3>
-              <p class="text-[11px] text-steel-300 mt-1">${item.caption}</p>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xs font-bold text-white tracking-wider uppercase">${item.title}</h3>
+                <p class="text-[11px] text-steel-300 mt-0.5">${item.caption}</p>
+              </div>
+              <span class="text-[10px] font-display text-steel-400">${num}</span>
             </div>
           </article>
         `;
@@ -1131,12 +1154,13 @@
           const reader = new FileReader();
           reader.onload = (ev) => {
             const cleanName = file.name.replace(/\.[^/.]+$/, '');
-            const emptySlot = targetArray.findIndex(item => !item.src);
+            const emptySlot = targetArray.findIndex(item => !item.src || item.missing);
             const newItem = {
               id: `local-${Date.now()}-${i}`,
               title: cleanName,
               caption: `${labelPrefix} · Vista previa local`,
-              src: ev.target.result
+              src: ev.target.result,
+              missing: false
             };
             if (emptySlot !== -1) {
               targetArray[emptySlot] = newItem;
